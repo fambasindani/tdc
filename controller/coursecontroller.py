@@ -221,6 +221,95 @@ def getcourseid(id):
        
         return 'Erreur'
     
+
+        
+def getmaps():
+    try:
+        # Connexion à la base de données
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        client = request.form.get('iduser') 
+       # datecourse = request.form.get('datecourse')
+
+        # Récupération des données des utilisateurs
+        cursor.execute("SELECT id,nom, prenom, immatriculation, marque, montant, datecourse, iduser, idtarification, idvehicule, avatar FROM listecourses WHERE datecourse=%s AND iduser=%s order by id asc ",(datecourse,iduser))
+        courses = cursor.fetchall()
+
+     
+        data = []
+    
+        for id,nom, prenom, immatriculation, marque, montant, datecourse,iduser, idtarification, idvehicule , avatar in courses:
+            image_url = f'/static/Image/{avatar}' if avatar else None  
+          
+            data.append({
+                'id': id,
+                'nom': nom,
+                'prenom': prenom,
+                'immatriculation': immatriculation,
+                'marque': marque,
+                'montant': montant,
+                'datecourse': datecourse,
+                'iduser': iduser,
+                'idtarification': idtarification,
+                'idvehicule': idvehicule,
+                'avatar': image_url,
+                'url': avatar,
+          
+            })
+
+        return data
+
+    except Exception as e:
+       
+       
+        return 'Erreur'    
+
+
+       
+def getcourseuser():
+    try:
+        # Connexion à la base de données
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        iduser = request.form.get('iduser') 
+        datecourse = request.form.get('datecourse')
+
+        # Récupération des données des utilisateurs
+        cursor.execute("SELECT id,nom, prenom, immatriculation, marque, montant, datecourse, iduser, idtarification, idvehicule, avatar FROM listecourses WHERE datecourse=%s AND iduser=%s order by id asc ",(datecourse,iduser))
+        courses = cursor.fetchall()
+
+     
+        data = []
+    
+        for id,nom, prenom, immatriculation, marque, montant, datecourse,iduser, idtarification, idvehicule , avatar in courses:
+            image_url = f'/static/Image/{avatar}' if avatar else None  
+          
+            data.append({
+                'id': id,
+                'nom': nom,
+                'prenom': prenom,
+                'immatriculation': immatriculation,
+                'marque': marque,
+                'montant': montant,
+                'datecourse': datecourse,
+                'iduser': iduser,
+                'idtarification': idtarification,
+                'idvehicule': idvehicule,
+                'avatar': image_url,
+                'url': avatar,
+          
+            })
+
+        return data
+
+    except Exception as e:
+       
+       
+        return 'Erreur'    
+            
+    
    
     
 

@@ -46,7 +46,7 @@ def  update_vehicule(id):
         immatriculation = request.form.get('immatriculation')
         num_chassies = request.form.get('num_chassies')
         marque = request.form.get('marque')
-        iduser=1
+       # iduser=1
      
         #monimage = "user.png"
         cur.execute("UPDATE  vehicules SET iduser=%s, idcat=%s,immatriculation=%s, num_chassies=%s, marque=%s WHERE id=%s", (iduser, idcat,immatriculation,num_chassies, marque, id))

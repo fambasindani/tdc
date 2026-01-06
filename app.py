@@ -1,19 +1,19 @@
 from flask import Flask, jsonify, send_from_directory,request
 from flask_cors import CORS
-from controller.usercontroller import get_pdf, getusermotard, delete_user,create_user, update_user,update_imageuser,verifieremail, login,getuserid,getuser, get_role, create_role, update_role
+from controller.usercontroller import get_client,get_pdf, getusermotard, delete_user,create_user, update_user,update_imageuser,verifieremail, login,getuserid,getuser, get_role, create_role, update_role
 from controller.arretcontroller import create_arret, update_arret, delete_arret, getarret
 from controller.categoriecontroller import delete_categorie, create_categorie, update_categorie, getcategorie
 from controller.itinerairecontroller import delete_itineraire, create_itineraire, update_itineraire, getitineraire
 from controller.vehiculecontroller import create_vehicule,delete_vehicule, update_vehicule, getvehicule
 from controller.tarificationcontroller import delete_tarification, create_tarification, gettarification, update_tarification
-from controller.coursecontroller import delete_course, getcourseid, create_course, getcourses, update_course
+from controller.coursecontroller import delete_course,getcourseuser, getcourseid, create_course, getcourses, update_course
 from controller.versementcontroller import embarquement, depart, arriver, comptertour,getversement,calculate_minutes,calculate_total_montant
 from flask_jwt_extended import jwt_required, get_jwt_identity, JWTManager, create_access_token
 from controller.justificationcontroller import create_justification, getjustification, gettypejust,getjustificationid
 from controller.emailcontroller import send_email
 
 #IP_ADDRESS = '192.168.38.147' "msg": "Token has expired" 
-IP_ADDRESS = '192.168.88.147'  
+IP_ADDRESS = '192.168.231.147'  
 PORT = 1200
 
 app = Flask(__name__)
@@ -51,6 +51,11 @@ def api_create_role():
 #@jwt_required()
 def api_getuser():
     return (getuser())
+
+@app.route('/api/get_client', methods=['GET'])
+#@jwt_required()
+def api_get_client():
+    return (get_client())
 
 @app.route('/api/getusermotard', methods=['GET'])
 #@jwt_required()
@@ -201,6 +206,10 @@ def api_delete_tarification(id):
 @app.route('/api/create_course', methods=['POST'])
 def api_create_course():
     return (create_course())
+
+@app.route('/api/getcourseuser', methods=['POST'])
+def api_getcourseuser():
+    return (getcourseuser())
 
 @app.route('/api/getcourses', methods=['GET'])
 def api_getcourses():
